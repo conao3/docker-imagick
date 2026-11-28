@@ -1,9 +1,9 @@
 #+author: conao
 #+date: <2019-06-22 Sat>
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-imagick: ImageMagick meets docker as a standalone CLI tool" width="880"></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-imagick: Run ImageMagick from a Docker container as a standalone CLI tool" width="880"></p>
 
-#+html: <p align="center"><strong>ImageMagick meets docker as a standalone CLI tool</strong></p>
+#+html: <p align="center"><strong>Run ImageMagick from a Docker container as a standalone CLI tool</strong></p>
 
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-imagick" alt="License"></a> <a href="https://github.com/conao3/docker-imagick/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-imagick?style=flat" alt="GitHub stars"></a></p>
 
