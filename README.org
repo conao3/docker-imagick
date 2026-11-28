@@ -1,12 +1,15 @@
 #+author: conao
 #+date: <2019-06-22 Sat>
 
-[[https://github.com/conao3/docker-imagick][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/docker-imagick.png]]
-[[https://github.com/conao3/docker-imagick/blob/master/LICENSE][https://img.shields.io/github/license/conao3/docker-imagick.svg?style=flat-square]]
-[[https://github.com/conao3/docker-imagick/releases][https://img.shields.io/github/tag/conao3/docker-imagick.svg?style=flat-square]]
-[[https://app.codacy.com/project/conao3/docker-imagick/dashboard][https://img.shields.io/codacy/grade/f9584a4c26f14ec8849a6656c1184686.svg?logo=codacy&style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="docker-imagick: ImageMagick meets docker as a standalone CLI tool" width="880"></p>
+
+#+html: <p align="center"><strong>ImageMagick meets docker as a standalone CLI tool</strong></p>
+
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/docker-imagick" alt="License"></a> <a href="https://github.com/conao3/docker-imagick/stargazers"><img src="https://img.shields.io/github/stars/conao3/docker-imagick?style=flat" alt="GitHub stars"></a></p>
+
+#+html: <p align="center"><a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+#+html: <h1>docker-imagick</h1>
 
 * Table of Contents
 - [[#description][Description]]
