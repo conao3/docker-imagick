@@ -13,28 +13,14 @@
 # You should have received a copy of the Affero GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-FROM alpine:3.9 AS build
+FROM alpine:3.25
 
-MAINTAINER Naoya Yamashita (@conao3)
-
-RUN apk update && apk upgrade
-RUN apk add alpine-sdk
-
-# WORKDIR /opt
-# RUN curl -LO https://github.com/ImageMagick/ImageMagick/archive/7.0.8-49.tar.gz
-# RUN mkdir imagic
-# RUN tar xzf 7.0.8-49.tar.gz -C imagic --strip-components 1
-
-# WORKDIR /opt/imagic
-# RUN ./configure && make && sudo make install
-
-##############################
-FROM alpine:3.9
-
-RUN apk update && apk upgrade
-
-# COPY --from=0 /usr/local /usr/local
-
-RUN apk add imagemagick
+RUN apk add --no-cache \
+    imagemagick \
+    imagemagick-jpeg \
+    imagemagick-pdf \
+    imagemagick-svg \
+    imagemagick-tiff \
+    imagemagick-webp
 
 CMD ["convert", "-version"]

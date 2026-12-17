@@ -15,6 +15,7 @@
 - [[#description][Description]]
 - [[#install][Install]]
 - [[#usage][Usage]]
+- [[#development][Development]]
 - [[#information][Information]]
   - [[#community][Community]]
   - [[#contribution][Contribution]]
@@ -25,32 +26,35 @@
 A lightweight Docker image for [[https://github.com/ImageMagick/ImageMagick][ImageMagick]], providing a portable and consistent environment for image processing tasks.
 
 * Install
-This image requires Docker to be installed on your system.
+Install Docker Engine or Docker Desktop and verify the daemon is running:
 
 #+begin_src bash
-brew install docker
-brew cask install docker
-
-# Verify Docker installation
 docker version
 #+end_src
 
 * Usage
-Run the container to access ImageMagick commands:
+The image is based on Alpine Linux 3.25 and provides ImageMagick 7. Running
+the container without arguments still prints the legacy command's version.
 
 #+begin_src bash
-docker run -it conao3/imagick
+docker run --rm conao3/imagick
+docker run --rm conao3/imagick magick -version
 #+end_src
 
-Example output:
+To resize an image, mount your input and output directory. The example uses
+your user ID and group ID so the output is not owned by root.
 
-#+begin_example
-Version: ImageMagick 7.0.8-44 Q16 x86_64 2019-05-06 https://imagemagick.org
-Copyright: (c) 1999-2019 ImageMagick Studio LLC
-License: https://imagemagick.org/script/license.php
-Features: Cipher DPC HDRI Modules
-Delegates (built-in): bzlib cairo fontconfig freetype gslib jng jpeg lcms ltdl pangocairo png ps rsvg tiff webp x xml zlib
-#+end_example
+#+begin_src bash
+docker run --rm --user "$(id -u):$(id -g)" \
+  --mount "type=bind,src=$PWD,dst=/work" --workdir /work \
+  conao3/imagick magick input.png -resize 50% output.png
+#+end_src
+
+* Development
+Run =make test= to build the image and test both the default command and
+synthetic PNG, JPEG, TIFF, and WebP conversions inside a container. The smoke
+test requires no host files or network access. Set =IMAGE= and =TAG= to use a
+different local image name or tag.
 
 * Information
 ** Community

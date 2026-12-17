@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the smoke script
+        run: |
+          sh -n tests/smoke.sh
+          shellcheck tests/smoke.sh
+      - name: Build the image
+        run: make build IMAGE=imagick-ci TAG=check
+      - name: Test ImageMagick in the image
+        run: make smoke IMAGE=imagick-ci TAG=check
